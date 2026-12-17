@@ -24,4 +24,4 @@ app.js 的 match() 先排除违反电动硬要求的车。每台车根据提重�
 
 在仓库父目录运行 `python3 -m http.server 8081 --bind 127.0.0.1`。使用 Node 和 Playwright 1.62.1，安装 Chromium、WebKit 及其系统依赖。另设 CHROME 为 Google Chrome 可执行文件路径。CHROMIUM 和 WK 可覆盖默认浏览器路径。在仓库目录运行 `node test.cjs`。URL_TEST 可指定正式 HTTPS 地址。测试使用独立上下文和虚构答案。
 
-正式目标为 [GitHub Pages](https://hardyduan95.github.io/brompton-finder/)，预期来源 main 根目录。旧提交 8e97e37 的 HTML 标签全被转义。公开运行 50173813101 显示构建、上传和部署成功，制品编号 17171953326。线上响应与旧文件逐字节一致，Chrome 读到零个按钮。无法由此确认历史 404 原因。Pages 设置接口未授权查询返回 404，日志下载 403，制品下载 401。发布后应检查新部署 SHA、HTTP 状态和正文，再使用 URL_TEST 跑全套测试。见 TESTS.md。
+正式目标为 [GitHub Pages](https://hardyduan95.github.io/brompton-finder/)，已核实发布源为 main 根目录。旧提交 8e97e37 的 HTML 标签全被转义，浏览器显示源码，无法确认历史 404 的原因。新提交 a44608b 已通过 [Pages 部署](https://github.com/Hardyduan95/brompton-finder/actions/runs/50179728861)，上传日志包含根目录 index.html 和 app.js。正式网址 HTTP 200，三端在线复测通过。详见 TESTS.md。
